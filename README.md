@@ -1,5 +1,5 @@
 # cs301
-my final project for my cs301 data structures class
+Final project for cs301 data structures class
 
 # How to run
 go to cs301 directory
