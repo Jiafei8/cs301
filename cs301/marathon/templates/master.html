@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+{% load static tailwind_tags %}
+<head>
+    {% tailwind_preload_css %}
+    {% tailwind_css %}
+    <meta name=“viewport” content=“width=device-width, initial-scale=1.0”>
+    <title>{% block title %}{% endblock %}</title>
+    {% load static %}
+</head>
+<body>
+<div class="border-b-2 border-solid border-gray-100 px-8 grid grid-rows justify-center text-center">
+    <h1 class="font-serif italic text-2xl pt-4">Marathon Tracker</h1>
+        <div class="flex justify-center flex-cols-4">
+            <button class="text-md font-bold px-2 py-2 text-teal-500">
+                <a href="{% url 'marathons' %}">Archive</a>
+            </button>
+            <button class="text-md font-bold px-2 py-2 text-teal-500">
+                <a href="{% url 'create' %}">Create</a>
+            </button>
+            <button class="text-md font-bold px-2 py-2 text-teal-500">
+                <a href="{% url 'leaderboard' type='5k' %}">Leaderboard</a>
+            </button>
+            {% if user.is_authenticated %}
+                <button class="text-md font-bold px-2 py-2 text-teal-500">
+                     <a href="{% url 'profile' username=user.username %}">Profile</a>
+                </button>
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="text-md font-bold px-2 py-2 text-teal-500">
+                        Log Out
+                    </button>
+                </form>
+            {% else %}
+                <button type="submit" class="text-md font-bold px-2 py-2 text-teal-500">
+                    <a href="{% url 'login' %}">Log In</a>
+                </button>
+            {% endif %}
+    </div>
+</div>
+<div class="justify-items-center">
+    <div class="grid grid-rows-[20px_auto_20px] text-center gap-4 p-8 md:w-1/2 ">
+        {% block content %}
+        {% endblock %}
+    </div>
+</div>
+</body>
+</html>

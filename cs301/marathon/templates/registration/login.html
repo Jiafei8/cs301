@@ -1,0 +1,18 @@
+{% extends "master.html" %}
+
+{% block title %}
+    Login
+{% endblock %}
+
+{% block content %}
+<h1 class="font-sans font-bold text-4xl">Login</h1>
+    <form class="pt-8" method="post">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit" class="bg-teal-500 text-sm text-white font-bold mt-4 px-2 py-2 mt-2 rounded">
+            Log In
+        </button>
+    </form>
+<p class="mt-8">Don't have an account? <a class="font-bold text-teal-500" href="{% url 'signup' %}">Sign up here</a>.</p>
+
+{% endblock %}

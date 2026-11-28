@@ -1,0 +1,22 @@
+{% extends "master.html" %}
+
+{% block title %}
+    Create Marathon
+{% endblock %}
+
+{% block content %}
+<h1 class="font-sans font-bold text-4xl">Add New Marathon</h1>
+<form class="pt-8" method="post">
+    {% csrf_token %}
+    {{ form }}
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    <button type="submit" class="bg-teal-500 text-sm text-white font-bold mt-4 px-2 py-2 mt-2 rounded">
+      Create
+    </button>
+</form>
+{% endblock %}
+
