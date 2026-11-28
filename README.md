@@ -1,5 +1,5 @@
 # cs301
-Final project for cs301 data structures class
+Marathon Tracker Website
 
 # How to run
 in cs301 directory: 
