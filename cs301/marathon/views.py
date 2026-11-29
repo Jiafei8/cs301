@@ -124,6 +124,11 @@ def edit_marathon(request, guid):
         if 'edit_split' in request.POST and split_form.is_valid():
             distance = round(split_form.cleaned_data['distance'], 1)
             duration = split_form.cleaned_data['duration']
+
+            if (distance <= 0):
+                error(request, "Can't add a negative distance.")
+                return HttpResponseRedirect('/marathons/' + str(guid))
+                            
             if (sum_distance + distance) > distance_type:
                 error(request, "Can't exceed race duration.")
                 return HttpResponseRedirect('/marathons/' + str(guid))
