@@ -64,13 +64,13 @@ def new_marathon(request):
     elif request.method == 'POST':
         form = MarathonCreateForm(request.POST)
         if form.is_valid():
-            date = request.POST.get('marathon_date')
-            marathon_type = request.POST.get('marathon_type')
+            date = form.cleaned_data['marathon_date']
+            marathon_type = form.cleaned_data['marathon_type']
             uuid = MarathonUser.objects.get(uuid=request.user.uuid)
             today = datetime.now()
             completed = False
 
-            if (datetime.fromisoformat(date) > today):
+            if (datetime.fromisoformat(str(date)) > today):
                 error(request, "Can't pick a date after today.")
                 return HttpResponseRedirect('/create/')
 
