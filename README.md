@@ -12,5 +12,6 @@ pip install -r requirements.txt
 in cs301 directory:
 
 ```
+python manage.py migrate
 python manage.py runserver
 ```
